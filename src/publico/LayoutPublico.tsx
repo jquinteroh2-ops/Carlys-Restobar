@@ -1,3 +1,4 @@
+import Asistente from './Asistente'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Instagram, MapPin, MessageCircle, Phone } from 'lucide-react'
@@ -179,6 +180,7 @@ export default function LayoutPublico() {
           </div>
         </div>
       </footer>
+      <Asistente />
     </div>
   )
 }

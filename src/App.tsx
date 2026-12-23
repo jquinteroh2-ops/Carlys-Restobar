@@ -80,6 +80,11 @@ const PqrAdmin = pantalla('PqrAdmin')
 const InstitucionalAdmin = pantalla('InstitucionalAdmin')
 const Reportes = pantalla('Reportes')
 const Configuracion = pantalla('Configuracion')
+const Ganancia = pantalla('Ganancia')
+const Inventario = pantalla('Inventario')
+const Compras = pantalla('Compras')
+const Clientes = pantalla('Clientes')
+const Equipo = pantalla('Equipo')
 
 export default function App() {
   const [listo, setListo] = useState(false)
@@ -261,6 +266,46 @@ export default function App() {
                 element={
                   <GuardaRuta roles={['administrador']}>
                     <Postulaciones />
+                  </GuardaRuta>
+                }
+              />
+              <Route
+                path="ganancia"
+                element={
+                  <GuardaRuta roles={['administrador']}>
+                    <Ganancia />
+                  </GuardaRuta>
+                }
+              />
+              <Route
+                path="inventario"
+                element={
+                  <GuardaRuta roles={['cajero', 'administrador']}>
+                    <Inventario />
+                  </GuardaRuta>
+                }
+              />
+              <Route
+                path="compras"
+                element={
+                  <GuardaRuta roles={['cajero', 'administrador']}>
+                    <Compras />
+                  </GuardaRuta>
+                }
+              />
+              <Route
+                path="clientes"
+                element={
+                  <GuardaRuta roles={['cajero', 'administrador']}>
+                    <Clientes />
+                  </GuardaRuta>
+                }
+              />
+              <Route
+                path="equipo"
+                element={
+                  <GuardaRuta roles={['administrador']}>
+                    <Equipo />
                   </GuardaRuta>
                 }
               />

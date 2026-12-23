@@ -1,8 +1,10 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import PedirMesa from './PedirMesa'
+import { useMesa } from './mesa'
+import { crearPedidoConCupon, revisarCupon, type PedidoConDescuento } from '@/compartido/gestion'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Bike, Check, Clock, Crosshair, MapPin, ShoppingBag, Trash2 } from 'lucide-react'
 import * as api from '@/compartido/mockApi'
-import type { PedidoCreado } from '@/compartido/mockApi'
 import { DIGITOS_TELEFONO } from '@/compartido/config'
 import { useFichaSitio } from '@/compartido/sitio'
 import { formatoCOP } from '@/compartido/formato'
@@ -42,6 +44,11 @@ const telefonoValido = (valor: string): boolean => {
 }
 
 export default function Pedir() {
+  const mesa = useMesa()
+  return mesa ? <PedirMesa mesa={mesa} /> : <PedirADomicilio />
+}
+
+function PedirADomicilio() {
   const navegar = useNavigate()
   const carrito = useCarrito()
   const ficha = useFichaSitio()
@@ -70,13 +77,28 @@ export default function Pedir() {
   const [intentado, setIntentado] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [confirmado, setConfirmado] = useState<PedidoCreado | null>(null)
+  const [confirmado, setConfirmado] = useState<PedidoConDescuento | null>(null)
 
   const zonas = canal?.zonas ?? []
   const zona: ZonaDomicilio | undefined = zonas.find((z) => z.id === zonaId)
 
   const costoEnvio = tipo === 'domicilio' ? (zona?.tarifa ?? 0) : 0
   const minimo = tipo === 'domicilio' ? (zona?.montoMinimo ?? 0) : 0
+  const [cupon, setCupon] = useState('')
+  const [descuento, setDescuento] = useState(0)
+  const [avisoCupon, setAvisoCupon] = useState<string | null>(null)
+  // Si cambia lo que lleva, el descuento hay que volver a calcularlo.
+  useEffect(() => setDescuento(0), [carrito.subtotal])
+  const probarCupon = async () => {
+    try {
+      setDescuento((await revisarCupon(cupon, carrito.subtotal)).descuento)
+      setAvisoCupon(null)
+    } catch (e) {
+      setDescuento(0)
+      setAvisoCupon(e instanceof Error ? e.message : 'No se pudo revisar el cupón')
+    }
+  }
+
   const faltaParaElMinimo = Math.max(0, minimo - carrito.subtotal)
 
   const problemas = useMemo(() => {
@@ -130,7 +152,7 @@ export default function Pedir() {
 
     setEnviando(true)
     try {
-      const creado = await api.crearPedidoExterno({
+      const creado = await crearPedidoConCupon({
         tipo,
         nombre: nombre.trim(),
         telefono: telefono.replace(/\D/g, ''),
@@ -149,7 +171,7 @@ export default function Pedir() {
           modificadoresSeleccionados: l.modificadores,
           notaCocina: l.nota,
         })),
-      })
+      }, descuento > 0 ? cupon : undefined)
       // El carrito se vacía solo cuando el servidor confirmó: si falla, lo que
       // el cliente escogió sigue ahí y no tiene que armarlo otra vez.
       carrito.vaciar()
@@ -215,10 +237,16 @@ export default function Pedir() {
               <span className="tabular-nums">{formatoCOP(confirmado.cuenta.costoEnvio)}</span>
             </div>
           )}
+          {confirmado.descuento > 0 && (
+            <div className="flex justify-between text-dorado-300">
+              <span>Cupón</span>
+              <span className="tabular-nums">−{formatoCOP(confirmado.descuento)}</span>
+            </div>
+          )}
           <div className="mt-2 flex justify-between border-t border-carbon-700 pt-2 font-titulo text-lg text-hueso-100 font-light leading-tight">
             <span>Total</span>
             <span className="tabular-nums text-dorado-300">
-              {formatoCOP(confirmado.cuenta.total)}
+              {formatoCOP(confirmado.cuenta.total - confirmado.descuento)}
             </span>
           </div>
         </div>
@@ -601,6 +629,25 @@ export default function Pedir() {
               <span className="tabular-nums">{formatoCOP(costoEnvio)}</span>
             </div>
           )}
+          {descuento > 0 && (
+            <div className="flex justify-between text-dorado-300">
+              <span>Cupón {cupon}</span>
+              <span className="tabular-nums">−{formatoCOP(descuento)}</span>
+            </div>
+          )}
+          <div className="mt-4 flex gap-2">
+            <input
+              aria-label="Cupón de descuento"
+              placeholder="Cupón de descuento"
+              value={cupon}
+              onChange={(e) => { setCupon(e.target.value.toUpperCase()); setDescuento(0); setAvisoCupon(null) }}
+              className="min-h-[48px] min-w-0 flex-1 border border-carbon-600 bg-carbon-950 px-4 text-base text-hueso-100 placeholder:text-hueso-100/40 focus:border-dorado-400 focus:outline-none"
+            />
+            <button type="button" disabled={!cupon.trim()} onClick={() => void probarCupon()} className="border border-hueso-100/20 px-4 text-xs font-semibold uppercase tracking-[0.18em] text-hueso-100 disabled:opacity-40">
+              Aplicar
+            </button>
+          </div>
+          {avisoCupon && <p role="alert" className="mt-2 text-sm text-estado-demorado">{avisoCupon}</p>}
           <p className="mt-2 text-xs text-hueso-100/45">
             El impuesto al consumo se calcula sobre los productos y se le muestra al confirmar. El
             domicilio no lleva impuesto.

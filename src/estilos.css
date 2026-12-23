@@ -522,3 +522,13 @@
   }
   .icono-flota { animation: flotar-icono 3.2s ease-in-out infinite; }
 }
+
+/* ---------- Portada con videos, cinta de platos y tarjeta de la mesa ---------- */
+.marquesina { display: flex; width: max-content; animation: marquesina var(--vel, 60s) linear infinite; }
+.marquesina-inversa { animation-direction: reverse; }
+@media (hover: hover) { .marquesina:hover { animation-play-state: paused; } }
+@keyframes marquesina { to { transform: translateX(-50%); } }
+.tarjeta-qr { left: 28.2%; top: 18.8%; width: 44%; height: 59%; }
+.avance { animation: avance var(--dura, 5s) linear both; transform-origin: left; }
+@keyframes avance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .marquesina { animation: none; } }

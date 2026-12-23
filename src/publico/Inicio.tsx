@@ -1,13 +1,7 @@
-import { useEffect, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import {
-  ArrowRight,
-  Bike,
-  CalendarDays,
-  Clock,
   Flame,
   MapPin,
-  MessageCircle,
   Navigation,
   Sparkles,
   Wine,
@@ -17,12 +11,12 @@ import { RESTAURANTE } from '@/compartido/config'
 import { formatoFechaLarga } from '@/compartido/formato'
 import * as api from '@/compartido/mockApi'
 import type { Publicacion } from '@/compartido/tipos'
-import { enlaceWhatsApp } from '@/compartido/whatsapp'
 import { enlaceMapaEmbebido, enlaceRutaHacia } from './ubicacion'
 import { Rotulo, Titular } from './Piezas'
 import Institucional from './Institucional'
-
-const SALUDO = `Hola, quisiera reservar una mesa en ${RESTAURANTE.nombreCompleto}.`
+import { Portada } from './Portada'
+import HamburguesaArmada from './HamburguesaArmada'
+import { CintaDePlatos, DesdeLaMesa, VideoPlancha } from './Vitrina'
 
 const DISTINTIVOS = [
   {
@@ -45,7 +39,6 @@ const DISTINTIVOS = [
 export default function Inicio() {
   // Horario y contacto salen de la base, no del codigo: los edita el panel.
   const ficha = useFichaSitio()
-  const whatsapp = enlaceWhatsApp(ficha.whatsapp, SALUDO)
 
   // Lo que el restaurante esta anunciando ahora. Se pide aparte y sin bloquear:
   // la portada tiene que pintarse completa aunque esto no llegue, porque una
@@ -71,148 +64,7 @@ export default function Inicio() {
 
   return (
     <>
-      {/* ---------------- Portada ----------------
-
-          El nombre a la izquierda y, al lado, lo que la gente viene a hacer:
-          PEDIR y RESERVAR. Van dentro de la portada y no más abajo porque son
-          el motivo de casi todas las visitas; nadie debería tener que bajar
-          para encontrarlos. En el celular quedan justo debajo del nombre, en
-          la primera pantalla.
-
-          Todo entra en cadena: rótulo, nombre letra por letra, lema y
-          tarjetas. Detrás, una luz dorada muy tenue se desplaza despacio. */}
-      <section className="relative overflow-hidden border-b border-carbon-800">
-        <div
-          aria-hidden
-          className="luz-dorada pointer-events-none absolute -left-40 -top-48 h-[38rem] w-[38rem]"
-        />
-
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-16">
-          <div>
-            <Rotulo className="subir">{ficha.ciudad}</Rotulo>
-
-            {/* El nombre se escribe letra por letra. Las letras sueltas van
-                ocultas a los lectores de pantalla, que leen el aria-label
-                entero en vez de «C, A, R…». */}
-            <h1
-              aria-label="Carly’s"
-              className="mt-7 font-titulo text-5xl font-light uppercase leading-none tracking-[0.2em] text-hueso-50 sm:text-7xl"
-            >
-              {[...'Carly’s'].map((letra, i) => (
-                <span
-                  key={i}
-                  aria-hidden
-                  className="letra"
-                  style={{ '--i': i } as CSSProperties}
-                >
-                  {letra}
-                </span>
-              ))}
-            </h1>
-
-            <p className="subir demora-4 mt-6 text-sm font-medium uppercase tracking-[0.3em] text-dorado-400">
-              {RESTAURANTE.lema}
-            </p>
-
-            <p className="subir demora-5 mt-7 max-w-md text-base leading-relaxed text-hueso-100/65">
-              Restobar en Turbaco. Cocina, barra y una mesa bien servida, para el almuerzo largo
-              del sábado, el after office del jueves y las noches que se alargan.
-            </p>
-          </div>
-
-          {/* ---- Lo que se viene a hacer ---- */}
-          <div className="grid gap-3">
-            <Link
-              to="/carta"
-              className="subir demora-3 tarjeta-viva group flex items-center gap-5 bg-carbon-900 p-5 sm:p-7"
-            >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-dorado-500/60 text-dorado-300">
-                <Bike className="icono-flota h-6 w-6" strokeWidth={1.25} aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[0.7rem] font-medium uppercase tracking-[0.25em] text-dorado-400">
-                  Domicilio o para llevar
-                </span>
-                <span className="mt-1.5 block font-titulo text-2xl font-light uppercase leading-tight tracking-[0.1em] text-hueso-50">
-                  Hacer un pedido
-                </span>
-                <span className="mt-1 block text-sm text-hueso-100/60">
-                  Escoge en la carta y te lo llevamos.
-                </span>
-              </span>
-              <ArrowRight className="flecha h-5 w-5 shrink-0 text-dorado-400" strokeWidth={1.5} aria-hidden />
-            </Link>
-
-            <Link
-              to="/reservar"
-              className="subir demora-4 tarjeta-viva group flex items-center gap-5 bg-carbon-900 p-5 sm:p-7"
-            >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-dorado-500/60 text-dorado-300">
-                <CalendarDays
-                  className="icono-flota h-6 w-6 [animation-delay:1.6s]"
-                  strokeWidth={1.25}
-                  aria-hidden
-                />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[0.7rem] font-medium uppercase tracking-[0.25em] text-dorado-400">
-                  Tu mesa lista
-                </span>
-                <span className="mt-1.5 block font-titulo text-2xl font-light uppercase leading-tight tracking-[0.1em] text-hueso-50">
-                  Reservar mesa
-                </span>
-                <span className="mt-1 block text-sm text-hueso-100/60">
-                  Te confirmamos por WhatsApp.
-                </span>
-              </span>
-              <ArrowRight className="flecha h-5 w-5 shrink-0 text-dorado-400" strokeWidth={1.5} aria-hidden />
-            </Link>
-
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="subir demora-5 boton-relleno group flex min-h-[52px] items-center justify-between border border-hueso-100/20 px-5 text-xs font-semibold uppercase tracking-[0.2em] text-hueso-100 sm:px-7"
-            >
-              <span className="flex items-center gap-3">
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                Escríbenos por WhatsApp
-              </span>
-              <ArrowRight className="flecha h-4 w-4" strokeWidth={1.5} aria-hidden />
-            </a>
-          </div>
-        </div>
-
-        {/* Franja de datos prácticos, en una línea y sin iconos de colores */}
-        <div className="subir demora-6 relative border-t border-carbon-800">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs uppercase tracking-[0.18em] text-hueso-100/55 sm:flex-row sm:items-center sm:gap-10 sm:px-6">
-            {/*
-              La primera franja del horario, no una frase escrita a mano: si
-              alguien corrige el horario en el panel y esta linea se quedara
-              fija, la portada anunciaria unas horas y la seccion de abajo otras.
-            */}
-            {ficha.horario[0] && (
-              <span className="flex items-center gap-3">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-dorado-400" strokeWidth={1.5} aria-hidden />
-                {ficha.horario[0].dias} · {ficha.horario[0].horas}
-              </span>
-            )}
-            <span className="flex items-center gap-3">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-dorado-400" strokeWidth={1.5} aria-hidden />
-              {ficha.direccion}, {ficha.ciudad}
-            </span>
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="subrayado flex items-center gap-3 self-start transition hover:text-dorado-300 sm:self-auto"
-            >
-              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-dorado-400" strokeWidth={1.5} aria-hidden />
-              {ficha.telefono}
-            </a>
-          </div>
-        </div>
-      </section>
+      <Portada />
 
       {/* ---------------- Lo que esta pasando ----------------
           Promociones y eventos. Solo aparece si hay algo que anunciar: una
@@ -261,6 +113,11 @@ export default function Inicio() {
           </div>
         </section>
       )}
+
+      <CintaDePlatos />
+      <VideoPlancha />
+      <HamburguesaArmada />
+      <DesdeLaMesa />
 
       {/* ---------------- El local, en collage ----------------
           Las fotos no van en una rejilla pareja sino en mosaico: la primera

@@ -415,6 +415,8 @@ export async function subirImagenCarta(archivo: File): Promise<string> {
 
 /** La direccion desde la que el navegador pide la foto de un plato ya guardada. */
 export function urlImagenCarta(nombre: string, ancho = 800): string {
+  // Las fotos de referencia viajan con el sitio, no en el almacén de la carta.
+  if (nombre.startsWith('/img/')) return nombre
   return urlImagen(nombre, ancho, '/api/carta/imagenes')
 }
 

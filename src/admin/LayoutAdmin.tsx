@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { BarChart3, BookOpen, CalendarClock, ClipboardList, LayoutDashboard, Megaphone, Receipt, FileText, MessageSquare, Settings, Trash2, Users, Wallet } from 'lucide-react'
+import { Boxes, Contact, ShoppingBasket, TrendingUp, UserCheck, BarChart3, BookOpen, CalendarClock, ClipboardList, LayoutDashboard, Megaphone, Receipt, FileText, MessageSquare, Settings, Trash2, Users, Wallet } from 'lucide-react'
 import * as api from '@/compartido/mockApi'
 import { useSesionActiva } from '@/compartido/auth'
 import { useSyncedState } from '@/compartido/useSyncedState'
@@ -37,6 +37,11 @@ const SECCIONES = [
   { ruta: '/admin', etiqueta: 'Inicio', icono: LayoutDashboard, exacta: true, soloAdmin: false },
   { ruta: '/admin/reservas', etiqueta: 'Reservas', icono: CalendarClock, exacta: false, soloAdmin: false },
   { ruta: '/admin/carta', etiqueta: 'Carta', icono: BookOpen, exacta: false, soloAdmin: false },
+  { ruta: '/admin/ganancia', etiqueta: 'Ganancia', icono: TrendingUp, exacta: false, soloAdmin: true },
+  { ruta: '/admin/inventario', etiqueta: 'Inventario', icono: Boxes, exacta: false, soloAdmin: false },
+  { ruta: '/admin/compras', etiqueta: 'Compras y gastos', icono: ShoppingBasket, exacta: false, soloAdmin: false },
+  { ruta: '/admin/clientes', etiqueta: 'Clientes', icono: Contact, exacta: false, soloAdmin: false },
+  { ruta: '/admin/equipo', etiqueta: 'Equipo', icono: UserCheck, exacta: false, soloAdmin: true },
   // Solo el dueno: lo que se publica aqui lo ve cualquiera que pase por el sitio.
   { ruta: '/admin/publicaciones', etiqueta: 'Publicaciones', icono: Megaphone, exacta: false, soloAdmin: true },
   // Las cuentas abiertas del salon, para que el cajero las cobre y facture.

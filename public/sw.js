@@ -53,6 +53,9 @@ self.addEventListener('fetch', (evento) => {
   const url = new URL(peticion.url)
   if (url.origin !== self.location.origin) return
 
+  // Los videos se piden por pedazos y la caché no guarda respuestas parciales.
+  if (peticion.headers.has('range') || url.pathname.startsWith('/video/')) return
+
   // Navegacion: primero la red, y si no hay senal, el index guardado.
   // Asi el mesero siempre entra, aunque el salon se quede sin WiFi.
   //

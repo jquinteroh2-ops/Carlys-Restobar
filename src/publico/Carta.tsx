@@ -1,3 +1,4 @@
+import { mesaActual, ponerMesa, useMesa } from './mesa'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Flame, Plus, ShoppingBag, Star } from 'lucide-react'
@@ -5,7 +6,7 @@ import * as api from '@/compartido/mockApi'
 import type { CategoriaConItems } from '@/compartido/mockApi'
 import { formatoCOP } from '@/compartido/formato'
 import { enPromocion } from '@/compartido/calculos'
-import { fotosDePlato } from '@/compartido/fotosDePlato'
+import { fotosParaMostrar } from '@/compartido/fotosDePlato'
 import { useSyncedState } from '@/compartido/useSyncedState'
 import type { EstadoCanal, ItemCarta } from '@/compartido/tipos'
 import type { SeleccionProducto } from '@/comandera/HojaModificadores'
@@ -69,7 +70,13 @@ export default function Carta() {
   const [activa, setActiva] = useState<string | null>(null)
   const navRef = useRef<HTMLDivElement>(null)
 
-  const sePuedePedir = canal?.abierto === true
+  // En la mesa se pide aunque los domicilios estén cerrados.
+  const mesa = useMesa()
+  useEffect(() => {
+    const pedida = Number(new URLSearchParams(window.location.search).get('mesa'))
+    if (pedida > 0 && pedida !== mesaActual()) ponerMesa(pedida)
+  }, [])
+  const sePuedePedir = mesa !== null || canal?.abierto === true
 
   // Resalta en la barra la categoría que se está leyendo.
   useEffect(() => {
@@ -133,6 +140,12 @@ export default function Carta() {
 
   return (
     <>
+      {mesa && (
+        <div className="flex items-center justify-between gap-4 bg-dorado-500 px-4 py-2 text-sm text-carbon-950 sm:px-6">
+          <span>Estás pidiendo desde la <strong>mesa {mesa}</strong></span>
+          <button type="button" onClick={() => ponerMesa(null)} className="min-h-[36px] underline underline-offset-4">No estoy en la mesa</button>
+        </div>
+      )}
       <CabeceraDePagina rotulo="La carta" titulo="Para picar, brindar y quedarse">
         <p>
           Picadas, platos fuertes, cocteles y cerveza. Los precios están en pesos colombianos e
@@ -246,7 +259,7 @@ export default function Carta() {
                 */}
                 <ul className="escalonar mt-6 grid gap-3 sm:grid-cols-2">
                   {categoria.items.map((item) => {
-                    const fotos = fotosDePlato(item)
+                    const fotos = fotosParaMostrar(item)
 
                     /*
                       La tarjeta entera se puede tocar, y por eso es `relative`.
@@ -363,7 +376,7 @@ export default function Carta() {
         )}
 
         <p className="mt-14 bg-carbon-900 p-6 text-sm leading-relaxed text-hueso-100/60">
-          La propina es voluntaria. Si desea dejarla, su mesero se la consultará antes de incluirla
+          Algunas fotos son de referencia. La propina es voluntaria. Si desea dejarla, su mesero se la consultará antes de incluirla
           en la cuenta.
         </p>
       </div>
@@ -443,7 +456,7 @@ function FilaDestacada({
 
       <ul className="sin-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
         {platos.map((item, posicion) => {
-          const foto = fotosDePlato(item)[0]
+          const foto = fotosParaMostrar(item)[0]
           return (
             <li key={item.id} className="w-44 shrink-0 snap-start sm:w-52">
               <button

@@ -1,3 +1,4 @@
+import { MarcarTurno } from './MarcarTurno'
 import type { ReactNode } from 'react'
 import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
@@ -38,6 +39,7 @@ export function BarraOperativa({ titulo, subtitulo, acciones, mostrarConexion = 
         </div>
 
         {acciones}
+        <MarcarTurno />
 
         <button
           type="button"

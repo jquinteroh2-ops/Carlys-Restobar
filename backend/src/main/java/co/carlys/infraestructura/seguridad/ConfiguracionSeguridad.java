@@ -129,6 +129,11 @@ public class ConfiguracionSeguridad {
                     .requestMatchers(HttpMethod.GET, "/api/public/pqr/tipos").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/public/pqr/consulta").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/public/pqr").permitAll()
+                    // Cupon, pedido desde la mesa, seguimiento y asistente: los usa el
+                    // cliente sin sesion, con limite por IP en el controlador.
+                    .requestMatchers("/api/public/gestion/**").permitAll()
+                    // Cada metodo de gestion dice su rol; aqui solo se exige sesion.
+                    .requestMatchers("/api/gestion/**").authenticated()
                     // Editar el texto institucional entra por /api/admin
                     // pero no es solo del administrador: el mismo argumento que
                     // la ficha del sitio. Va ANTES de la regla de abajo porque

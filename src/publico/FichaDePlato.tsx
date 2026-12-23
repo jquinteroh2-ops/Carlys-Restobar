@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import * as api from '@/compartido/mockApi'
 import { enPromocion, precioVigente } from '@/compartido/calculos'
 import { formatoCOP } from '@/compartido/formato'
-import { fotosDePlato } from '@/compartido/fotosDePlato'
+import { fotosParaMostrar } from '@/compartido/fotosDePlato'
 import type { ItemCarta } from '@/compartido/tipos'
 import { HojaInferior } from '@/componentes/ui/HojaInferior'
 import { HojaModificadores, type SeleccionProducto } from '@/comandera/HojaModificadores'
@@ -88,7 +88,7 @@ function Fotos({ item, fotos }: { item: ItemCarta; fotos: string[] }) {
 
 /** Las fotos, la descripcion y lo que haya que advertir del plato. */
 function Presentacion({ item }: { item: ItemCarta }) {
-  const fotos = fotosDePlato(item)
+  const fotos = fotosParaMostrar(item)
 
   return (
     <div className="space-y-3">
