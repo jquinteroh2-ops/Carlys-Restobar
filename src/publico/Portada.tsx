@@ -91,7 +91,7 @@ export function Portada() {
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/55 to-carbon-950/10" />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 lg:pb-14">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 lg:pb-24">
         {!computador && (
           <div className="mb-6 flex gap-2">
             {ORDEN_CELULAR.map((cual, i) => (

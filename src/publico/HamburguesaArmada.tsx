@@ -153,7 +153,7 @@ export default function HamburguesaArmada() {
           </div>
           <motion.div
             style={{ scale, x, containerType: 'inline-size' }}
-            className="absolute inset-x-0 bottom-[10svh] mx-auto aspect-[13/15] w-[min(84vw,56svh)] md:bottom-[4svh] md:left-auto md:right-[4%] md:mx-0 md:w-[min(44vw,72svh)]"
+            className="absolute inset-x-0 bottom-[6svh] mx-auto aspect-[13/15] w-[min(80vw,48svh)] md:bottom-[4svh] md:left-auto md:right-[4%] md:mx-0 md:w-[min(44vw,72svh)]"
           >
             {CAPAS.map((c, i) => (
               <Capa key={c.id} c={c} i={i} p={p} />
