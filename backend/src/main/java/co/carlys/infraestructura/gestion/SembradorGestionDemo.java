@@ -48,7 +48,7 @@ public class SembradorGestionDemo implements ApplicationRunner {
       "p01|Papa:350,Aceite:40,Salsa de la casa:30", "p02|Alitas de pollo:450,Aceite:40,Salsa de la casa:60,Papa:150",
       "p03|Totopos:150,Carne de res molida:100,Queso cheddar:60,Aguacate:0.5", "p04|Churrasco:120,Alitas de pollo:200,Salchicha:2,Papa:300,Plátano verde:1,Salsa de la casa:60",
       "p05|Queso mozzarella:180,Aceite:40,Salsa de la casa:30", "p06|Plátano verde:2,Aguacate:1,Aceite:40",
-      "p07|Pan de hamburguesa:1,Carne de res molida:160,Queso cheddar:40,Tocineta:35,Lechuga:25,Tomate:40,Papa:180,Salsa de la casa:25",
+      "p07|Pan de hamburguesa:1,Carne de res molida:140,Queso cheddar:40,Tocineta:35,Lechuga:25,Tomate:40,Papa:180,Salsa de la casa:25",
       "p08|Pan de hamburguesa:1,Pechuga de pollo:170,Queso mozzarella:35,Lechuga:25,Tomate:40,Papa:180,Salsa de la casa:25",
       "p09|Pan de hamburguesa:1,Carne desmechada:150,Queso mozzarella:40,Papa:150", "p10|Pan de perro:1,Salchicha:1,Tocineta:25,Queso mozzarella:30,Salsa de la casa:30",
       "p11|Churrasco:300,Papa:200,Lechuga:40,Tomate:40", "p12|Pechuga de pollo:250,Papa:200,Lechuga:40", "p13|Filete de pescado:250,Plátano verde:1,Lechuga:40,Limón:1",

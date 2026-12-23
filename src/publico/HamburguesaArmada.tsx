@@ -34,7 +34,7 @@ interface DatosCapa {
 const ABRE: [number, number] = [0.8, 0.9]
 const CAPAS: DatosCapa[] = [
   { id: 'base', img: 'base', w: 972, h: 398, y: 1000, entra: null, sy: 1, sep: 170, nombre: 'Pan tostado' },
-  { id: 'carne', img: 'carne', w: 957, h: 389, y: 830, entra: [0.08, 0.16], sy: 1, sep: -30, nombre: 'Carne de res, 160 g' },
+  { id: 'carne', img: 'carne', w: 957, h: 389, y: 830, entra: [0.08, 0.16], sy: 1, sep: -30, nombre: 'Carne de res' },
   { id: 'queso', img: 'queso', w: 1016, h: 394, y: 812, entra: [0.2, 0.28], sy: 0.8, sep: -157, nombre: 'Queso cheddar' },
   { id: 'lechuga', img: 'lechuga', w: 1135, h: 507, y: 666, entra: [0.33, 0.4], sy: 0.62, sep: -346, nombre: 'Lechuga' },
   { id: 'tomate', img: 'tomate', w: 985, h: 494, y: 548, entra: [0.44, 0.51], sy: 0.8, sep: -568, nombre: 'Tomate y salsa' },
@@ -42,7 +42,7 @@ const CAPAS: DatosCapa[] = [
 ]
 const TEXTOS = [
   { de: 0, a: 0.08, t: 'El pan', d: 'Tostado en la plancha.' },
-  { de: 0.09, a: 0.2, t: 'La carne', d: '160 gramos de res, sellada a fuego alto.' },
+  { de: 0.09, a: 0.2, t: 'La carne', d: 'De res, sellada a fuego alto.' },
   { de: 0.21, a: 0.33, t: 'El queso', d: 'Cae sobre la carne caliente y se acomoda solo.' },
   { de: 0.34, a: 0.52, t: 'Lo fresco', d: 'Lechuga y tomate, cortados en el momento.' },
   { de: 0.53, a: 0.66, t: 'La salsa', d: 'La de la casa.' },
